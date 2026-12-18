@@ -7,7 +7,7 @@ use bevy::{
     light::{CascadeShadowConfigBuilder, DirectionalLightShadowMap},
     pbr::experimental::meshlet::{MeshletMesh3d, MeshletPlugin},
     prelude::*,
-    render::render_resource::AsBindGroup,
+    render::{render_resource::AsBindGroup, renderer::RenderDevice},
 };
 use std::f32::consts::PI;
 
@@ -15,6 +15,9 @@ const ASSET_URL: &str =
     "https://github.com/bevyengine/bevy_asset_files/raw/6dccaef517bde74d1969734703709aead7211dbc/meshlet/bunny.meshlet_mesh";
 
 fn main() {
+    let features = RenderDevice::features();
+    println!("features: {features:#?}");
+
     App::new()
         .insert_resource(DirectionalLightShadowMap { size: 4096 })
         .add_plugins((
